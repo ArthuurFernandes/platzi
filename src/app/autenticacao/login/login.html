@@ -1,0 +1,37 @@
+<main class="login">
+  <section class="apresentacao">
+    <span class="selo">Gestão Fake Store</span>
+    <h1>Catálogo vivo para produtos e categorias da Platzi.</h1>
+    <p>Entre com JWT, navegue por filtros úteis e simule manutenção dos registros sem alterar a API.</p>
+  </section>
+
+  <section class="cartao-login">
+    <div class="topo">
+      <span class="marca">P</span>
+      <div>
+        <h2>Acessar painel</h2>
+        <p>Usuário demo: admin@mail.com / admin123.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="entrar()">
+      <label>
+        E-mail
+        <input name="email" type="email" [(ngModel)]="email" autocomplete="email" required />
+      </label>
+
+      <label>
+        Senha
+        <input name="senha" type="password" [(ngModel)]="senha" autocomplete="current-password" required />
+      </label>
+
+      @if (erro) {
+        <p class="erro">{{ erro }}</p>
+      }
+
+      <button class="botao primario" type="submit" [disabled]="carregando">
+        {{ carregando ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+  </section>
+</main>

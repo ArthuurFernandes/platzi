@@ -1,0 +1,28 @@
+.cabecalho {
+  align-items: end;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+h1 {
+  color: var(--cor-texto);
+  font-size: clamp(2rem, 4vw, 3.7rem);
+  line-height: 1;
+  margin: 0;
+}
+
+p {
+  color: var(--cor-texto-suave);
+  line-height: 1.6;
+  margin: 12px 0 0;
+  max-width: 760px;
+}
+
+@media (max-width: 760px) {
+  .cabecalho {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

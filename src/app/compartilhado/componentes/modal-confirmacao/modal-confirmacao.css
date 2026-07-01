@@ -1,0 +1,50 @@
+.overlay {
+  align-items: center;
+  background: rgba(15, 23, 42, 0.56);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 20px;
+  position: fixed;
+  z-index: 20;
+}
+
+.modal {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  box-shadow: var(--sombra-forte);
+  max-width: 430px;
+  padding: 28px;
+  width: 100%;
+}
+
+.sinal {
+  align-items: center;
+  background: #fff1f2;
+  border-radius: 999px;
+  color: #e11d48;
+  display: grid;
+  font-weight: 900;
+  height: 44px;
+  margin-bottom: 14px;
+  place-items: center;
+  width: 44px;
+}
+
+h2 {
+  margin: 0 0 8px;
+}
+
+p {
+  color: var(--cor-texto-suave);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.acoes {
+  display: flex;
+  gap: 10px;
+  justify-content: end;
+  margin-top: 24px;
+}

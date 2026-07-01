@@ -1,0 +1,82 @@
+<app-cabecalho-pagina
+  titulo="Produtos"
+  subtitulo="Pesquise o catálogo da Platzi Fake Store por nome, descrição, faixa de preço e categorias vindas da API."
+/>
+
+<section class="filtros">
+  <label>
+    Buscar
+    <input type="search" [(ngModel)]="filtros.busca" placeholder="Notebook, camiseta, acessório..." />
+  </label>
+
+  <label>
+    Categoria
+    <select [(ngModel)]="filtros.categoriaId">
+      <option value="">Todas</option>
+      @for (categoria of categorias(); track categoria.id) {
+        <option [value]="categoria.id">{{ categoria.name }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Preço mínimo
+    <input type="number" min="0" [(ngModel)]="filtros.precoMin" placeholder="0" />
+  </label>
+
+  <label>
+    Preço máximo
+    <input type="number" min="0" [(ngModel)]="filtros.precoMax" placeholder="999" />
+  </label>
+
+  <div class="acoes-filtro">
+    <button class="botao secundario" type="button" (click)="limparFiltros()">Limpar</button>
+    <a class="botao primario" routerLink="/produtos/novo">Novo produto</a>
+  </div>
+</section>
+
+<section class="resumo">
+  <strong>{{ produtosFiltrados().length }}</strong>
+  <span>produtos encontrados</span>
+</section>
+
+@if (carregando()) {
+  <div class="grade">
+    @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+      <article class="produto skeleton"></article>
+    }
+  </div>
+} @else if (produtosFiltrados().length === 0) {
+  <app-estado-vazio titulo="Nada encontrado" mensagem="Ajuste os filtros ou limpe a pesquisa para ver o catálogo novamente." />
+} @else {
+  <div class="grade">
+    @for (produto of produtosFiltrados(); track produto.id) {
+      <article class="produto">
+        <img [src]="imagem(produto)" [alt]="produto.title" (error)="erroImagem($event)" />
+
+        <div class="conteudo">
+          <span class="categoria">{{ produto.category.name }}</span>
+          <h2>{{ produto.title }}</h2>
+          <p>{{ produto.description }}</p>
+        </div>
+
+        <footer>
+          <strong>{{ produto.price | currency: 'USD' }}</strong>
+          <div class="acoes">
+            <a class="botao icone" [routerLink]="['/produtos/editar', produto.id]" title="Editar">Editar</a>
+            <button class="botao icone perigo" type="button" (click)="solicitarExclusao(produto)" title="Excluir">Excluir</button>
+          </div>
+        </footer>
+      </article>
+    }
+  </div>
+}
+
+<app-modal-confirmacao
+  [aberto]="produtoParaExcluir() !== null"
+  titulo="Excluir produto"
+  [mensagem]="'A exclusão de ' + (produtoParaExcluir()?.title || 'produto') + ' será apenas simulada nesta interface.'"
+  textoConfirmar="Simular exclusão"
+  (cancelar)="produtoParaExcluir.set(null)"
+  (confirmar)="confirmarExclusao()"
+/>

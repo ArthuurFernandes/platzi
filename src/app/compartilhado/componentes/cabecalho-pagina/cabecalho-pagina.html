@@ -1,0 +1,10 @@
+<header class="cabecalho">
+  <div>
+    <h1>{{ titulo() }}</h1>
+    <p>{{ subtitulo() }}</p>
+  </div>
+
+  @if (textoAcao() && rotaAcao()) {
+    <a class="botao primario" [routerLink]="rotaAcao()">{{ textoAcao() }}</a>
+  }
+</header>

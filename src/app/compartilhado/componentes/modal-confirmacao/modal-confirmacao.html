@@ -1,0 +1,14 @@
+@if (aberto) {
+  <div class="overlay" (click)="cancelar.emit()">
+    <section class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <div class="sinal">?</div>
+      <h2>{{ titulo }}</h2>
+      <p>{{ mensagem }}</p>
+
+      <div class="acoes">
+        <button class="botao secundario" type="button" (click)="cancelar.emit()">Cancelar</button>
+        <button class="botao perigo" type="button" (click)="confirmar.emit()">{{ textoConfirmar }}</button>
+      </div>
+    </section>
+  </div>
+}

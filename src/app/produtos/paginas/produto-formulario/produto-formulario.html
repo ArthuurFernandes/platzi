@@ -1,0 +1,47 @@
+<app-cabecalho-pagina
+  [titulo]="modoEdicao ? 'Editar produto' : 'Novo produto'"
+  subtitulo="Tela de prototipagem para simular inclusão e edição de produtos sem persistir alterações na API."
+/>
+
+<form class="formulario" (ngSubmit)="salvar()">
+  @if (carregando) {
+    <p class="aviso">Carregando dados do produto...</p>
+  }
+
+  <div class="grade">
+    <label>
+      Título
+      <input name="titulo" [(ngModel)]="formulario.titulo" required />
+    </label>
+
+    <label>
+      Preço
+      <input name="preco" type="number" min="0" [(ngModel)]="formulario.preco" required />
+    </label>
+
+    <label>
+      Categoria
+      <select name="categoria" [(ngModel)]="formulario.categoriaId" required>
+        <option [ngValue]="null">Selecione</option>
+        @for (categoria of categorias; track categoria.id) {
+          <option [ngValue]="categoria.id">{{ categoria.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      URL da imagem
+      <input name="imagem" type="url" [(ngModel)]="formulario.imagem" placeholder="https://..." />
+    </label>
+  </div>
+
+  <label>
+    Descrição
+    <textarea name="descricao" rows="6" [(ngModel)]="formulario.descricao" required></textarea>
+  </label>
+
+  <div class="acoes">
+    <a class="botao secundario" routerLink="/produtos">Cancelar</a>
+    <button class="botao primario" type="submit">Simular salvamento</button>
+  </div>
+</form>

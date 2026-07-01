@@ -1,0 +1,45 @@
+.formulario {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  display: grid;
+  gap: 18px;
+  max-width: 980px;
+  padding: 22px;
+}
+
+.grade {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+textarea {
+  resize: vertical;
+}
+
+.acoes {
+  display: flex;
+  gap: 12px;
+  justify-content: end;
+}
+
+.aviso {
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+  border-radius: 8px;
+  color: #155e75;
+  margin: 0;
+  padding: 12px;
+}
+
+@media (max-width: 720px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes {
+    flex-direction: column;
+  }
+}

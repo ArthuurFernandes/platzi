@@ -1,0 +1,42 @@
+.formulario {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+  padding: 22px;
+}
+
+.checkbox {
+  align-items: center;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.checkbox input {
+  height: 18px;
+  width: 18px;
+}
+
+.acoes {
+  display: flex;
+  gap: 12px;
+  justify-content: end;
+}
+
+.aviso {
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+  border-radius: 8px;
+  color: #155e75;
+  margin: 0;
+  padding: 12px;
+}
+
+@media (max-width: 640px) {
+  .acoes {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,98 @@
+.login {
+  align-items: center;
+  background:
+    linear-gradient(135deg, rgba(45, 212, 191, 0.2), transparent 34%),
+    linear-gradient(315deg, rgba(251, 191, 36, 0.24), transparent 30%),
+    #f6f7fb;
+  display: grid;
+  gap: 42px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(340px, 460px);
+  min-height: 100dvh;
+  padding: 48px;
+}
+
+.apresentacao {
+  max-width: 760px;
+}
+
+.selo {
+  background: #101828;
+  border-radius: 999px;
+  color: #ccfbf1;
+  display: inline-block;
+  font-weight: 800;
+  padding: 8px 14px;
+}
+
+h1 {
+  color: #101828;
+  font-size: clamp(2.6rem, 6vw, 5.8rem);
+  line-height: 0.95;
+  margin: 22px 0;
+}
+
+.apresentacao p {
+  color: #475467;
+  font-size: 1.16rem;
+  line-height: 1.7;
+  max-width: 620px;
+}
+
+.cartao-login {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(16, 24, 40, 0.08);
+  border-radius: 8px;
+  box-shadow: var(--sombra-forte);
+  padding: 30px;
+}
+
+.topo {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.marca {
+  align-items: center;
+  background: #2dd4bf;
+  border-radius: 8px;
+  color: #101828;
+  display: grid;
+  font-size: 1.4rem;
+  font-weight: 900;
+  height: 48px;
+  place-items: center;
+  width: 48px;
+}
+
+h2,
+.topo p {
+  margin: 0;
+}
+
+.topo p {
+  color: #667085;
+  margin-top: 4px;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+.erro {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  color: #be123c;
+  margin: 0;
+  padding: 12px;
+}
+
+@media (max-width: 880px) {
+  .login {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+}

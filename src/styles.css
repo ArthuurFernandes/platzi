@@ -1,1 +1,124 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --cor-fundo: #f6f7fb;
+  --cor-superficie: #ffffff;
+  --cor-superficie-2: #eef4ff;
+  --cor-texto: #101828;
+  --cor-texto-suave: #667085;
+  --cor-borda: #d9e2ec;
+  --cor-destaque: #0f766e;
+  --cor-destaque-forte: #115e59;
+  --cor-perigo: #e11d48;
+  --sombra: 0 14px 38px rgba(16, 24, 40, 0.08);
+  --sombra-forte: 0 24px 80px rgba(16, 24, 40, 0.18);
+  color-scheme: light;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+a {
+  color: inherit;
+}
+
+label {
+  color: var(--cor-texto);
+  display: flex;
+  flex-direction: column;
+  font-size: 0.88rem;
+  font-weight: 800;
+  gap: 7px;
+}
+
+input,
+select,
+textarea {
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  color: var(--cor-texto);
+  font: inherit;
+  min-height: 44px;
+  outline: none;
+  padding: 10px 12px;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+  width: 100%;
+}
+
+textarea {
+  line-height: 1.55;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.18);
+}
+
+.botao {
+  align-items: center;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 900;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  text-decoration: none;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.botao:hover {
+  transform: translateY(-1px);
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+}
+
+.botao.primario {
+  background: #101828;
+  color: #fff;
+}
+
+.botao.primario:hover {
+  box-shadow: 0 12px 24px rgba(16, 24, 40, 0.22);
+}
+
+.botao.secundario,
+.botao.icone {
+  background: #eef4ff;
+  color: #1d2939;
+}
+
+.botao.perigo {
+  background: #fff1f2;
+  color: var(--cor-perigo);
+}
+
+.botao.perigo:hover {
+  background: #ffe4e6;
+}

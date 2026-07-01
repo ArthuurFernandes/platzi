@@ -1,0 +1,30 @@
+<app-cabecalho-pagina
+  [titulo]="modoEdicao ? 'Editar categoria' : 'Nova categoria'"
+  subtitulo="Protótipo para simular inclusão e edição de categorias usadas nos filtros de produtos."
+/>
+
+<form class="formulario" (ngSubmit)="salvar()">
+  @if (carregando) {
+    <p class="aviso">Carregando dados da categoria...</p>
+  }
+
+  <label>
+    Nome
+    <input name="nome" [(ngModel)]="formulario.nome" required />
+  </label>
+
+  <label>
+    URL da imagem
+    <input name="imagem" type="url" [(ngModel)]="formulario.imagem" placeholder="https://..." />
+  </label>
+
+  <label class="checkbox">
+    <input name="destaque" type="checkbox" [(ngModel)]="formulario.destaque" />
+    Marcar como destaque visual no catálogo
+  </label>
+
+  <div class="acoes">
+    <a class="botao secundario" routerLink="/categorias">Cancelar</a>
+    <button class="botao primario" type="submit">Simular salvamento</button>
+  </div>
+</form>

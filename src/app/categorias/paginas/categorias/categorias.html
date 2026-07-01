@@ -1,0 +1,59 @@
+<app-cabecalho-pagina
+  titulo="Categorias"
+  subtitulo="Veja as famílias de produtos disponíveis na API e simule a manutenção dos registros."
+/>
+
+<section class="filtros">
+  <label>
+    Buscar categoria
+    <input type="search" [(ngModel)]="filtros.busca" placeholder="Clothes, Electronics, Shoes..." />
+  </label>
+
+  <label class="checkbox">
+    <input type="checkbox" [(ngModel)]="filtros.somenteComImagem" />
+    Apenas com imagem
+  </label>
+
+  <div class="acoes-filtro">
+    <button class="botao secundario" type="button" (click)="limparFiltros()">Limpar</button>
+    <a class="botao primario" routerLink="/categorias/nova">Nova categoria</a>
+  </div>
+</section>
+
+@if (carregando()) {
+  <div class="lista">
+    @for (item of [1, 2, 3, 4]; track item) {
+      <article class="categoria skeleton"></article>
+    }
+  </div>
+} @else if (categoriasFiltradas().length === 0) {
+  <app-estado-vazio titulo="Nenhuma categoria" mensagem="Não há categorias compatíveis com os filtros escolhidos." />
+} @else {
+  <div class="lista">
+    @for (categoria of categoriasFiltradas(); track categoria.id) {
+      <article class="categoria">
+        <img [src]="imagem(categoria)" [alt]="categoria.name" (error)="erroImagem($event)" />
+
+        <div>
+          <span>#{{ categoria.id }}</span>
+          <h2>{{ categoria.name }}</h2>
+          <p>Categoria disponível para filtro e associação em produtos.</p>
+        </div>
+
+        <div class="acoes">
+          <a class="botao secundario" [routerLink]="['/categorias/editar', categoria.id]">Editar</a>
+          <button class="botao perigo" type="button" (click)="categoriaParaExcluir.set(categoria)">Excluir</button>
+        </div>
+      </article>
+    }
+  </div>
+}
+
+<app-modal-confirmacao
+  [aberto]="categoriaParaExcluir() !== null"
+  titulo="Excluir categoria"
+  [mensagem]="'A exclusão de ' + (categoriaParaExcluir()?.name || 'categoria') + ' será apenas simulada nesta interface.'"
+  textoConfirmar="Simular exclusão"
+  (cancelar)="categoriaParaExcluir.set(null)"
+  (confirmar)="confirmarExclusao()"
+/>

@@ -1,0 +1,21 @@
+.painel {
+  min-height: 100dvh;
+}
+
+main {
+  background:
+    linear-gradient(135deg, rgba(45, 212, 191, 0.12), transparent 32%),
+    linear-gradient(315deg, rgba(251, 191, 36, 0.15), transparent 26%),
+    var(--cor-fundo);
+  padding: 32px;
+}
+
+@media (max-width: 900px) {
+  .painel {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 20px;
+  }
+}

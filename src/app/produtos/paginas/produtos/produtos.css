@@ -1,0 +1,132 @@
+.filtros {
+  align-items: end;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(220px, 1.4fr) minmax(180px, 1fr) 150px 150px auto;
+  margin-bottom: 18px;
+  padding: 16px;
+}
+
+.acoes-filtro {
+  display: flex;
+  gap: 10px;
+}
+
+.resumo {
+  align-items: baseline;
+  color: var(--cor-texto-suave);
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.resumo strong {
+  color: var(--cor-texto);
+  font-size: 1.8rem;
+}
+
+.grade {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.produto {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  display: grid;
+  grid-template-rows: 190px 1fr auto;
+  min-height: 460px;
+  overflow: hidden;
+}
+
+.produto img {
+  height: 190px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.conteudo {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+}
+
+.categoria {
+  color: var(--cor-destaque);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin: 0;
+}
+
+p {
+  color: var(--cor-texto-suave);
+  display: -webkit-box;
+  line-height: 1.5;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+footer {
+  align-items: center;
+  border-top: 1px solid var(--cor-borda);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 14px 18px;
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.skeleton {
+  animation: pulso 1.2s infinite ease-in-out;
+  background: linear-gradient(90deg, #eef2f7, #fff, #eef2f7);
+}
+
+@keyframes pulso {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 1080px) {
+  .filtros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .acoes-filtro {
+    grid-column: 1 / -1;
+    justify-content: end;
+  }
+}
+
+@media (max-width: 640px) {
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes-filtro {
+    flex-direction: column;
+  }
+
+  footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
